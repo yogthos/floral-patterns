@@ -1,0 +1,14 @@
+{:jolt/min-version "0.8.26"
+ :paths ["src"]
+ :deps {io.github.jlt-commons/slipstream {:local/root "../jlt-commons/slipstream"}}
+ :aliases {:test {:extra-paths ["test"]
+                  :main-opts ["-m" "flower-patterns.test-runner"]}}
+ :tasks {play {:doc "open the pattern window (NREPL=1 also starts a REPL on 7888)"
+               :main-opts ["-m" "flower-patterns.main"]}
+         test {:doc "run the tests" :task (jolt "-M:test")}
+         capture {:doc "render one frame to target/capture.png and quit"
+                  :task (do (shell "jolt" "-m" "flower-patterns.main" "--capture" "target/capture.ppm")
+                            (shell "magick" "target/capture.ppm" "target/capture.png"))}
+         dist {:doc "build a standalone binary"
+               :task (shell "jolt" "build" "-m" "flower-patterns.main" "-o" "target/flower-patterns")}
+         clean "rm -rf target .cpcache"}}

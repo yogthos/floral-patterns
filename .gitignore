@@ -1,0 +1,10 @@
+target/
+.cpcache/
+.jolt/
+.nrepl-port
+*.ppm
+
+# Lingdong Huang's originals, kept locally as reference (no upstream license)
+article.txt
+ornalt.dh
+orntxt.dh
